@@ -1,0 +1,26 @@
+// ARM Cortex-M Interrupt Controller (Fixed at 0xE000E000)
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+// STM32F405 Cortex-M4F CPU
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4f"
+    nvic: nvic
+
+// Flash Memory
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x00100000
+
+// Main SRAM
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x00020000
+
+// CCM RAM (STM32F405 core-coupled memory)
+ccm: Memory.MappedMemory @ sysbus 0x10000000
+    size: 0x00010000
+
+// Boot-remap alias of flash at 0x0 -- matches real STM32F4 hardware,
+// which is NOT modeled by Renode's stock stm32f4.repl
+boot_alias: Memory.MappedMemory @ sysbus 0x0
+    size: 0x200000
+

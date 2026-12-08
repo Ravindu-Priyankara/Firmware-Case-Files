@@ -1,0 +1,7 @@
+using sysbus
+mach create "mg_f405"
+machine LoadPlatformDescription @./custom.repl
+sysbus LoadELF @build/firmware.elf
+sysbus.cpu VectorTableOffset 0x08000000
+machine StartGdbServer 3333
+
